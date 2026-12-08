@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -6,59 +5,43 @@
 </head>
 <body>
 
-    <h2>Task 4 - JavaScript Non-Primitive Data Types</h2>
+    <h2>Task 4 - JavaScript Arrays</h2>
 
     <script>
-        let arr1 = [10, 20, 30, 40, 50];
+        // Creating arrays
+        let numbers = [10, 20, 30, 40, 50];
+        let moreNumbers = new Array(10, 20, 30, 40, 50);
 
-        console.log("Array Literal:", arr1);
-        console.log("First Element:", arr1[0]);
-        console.log("Second Element:", arr1[1]);
+        console.log("Literal:", numbers);
+        console.log("First item:", numbers[0]);
+        console.log("Constructor:", moreNumbers);
 
+        // Basic array methods
+        numbers.push(60);        // add to end
+        console.log("After push:", numbers);
 
-        let arr2 = new Array(10, 20, 30, 40, 50);
+        numbers.pop();           // remove from end
+        console.log("After pop:", numbers);
 
-        console.log("Array Constructor:", arr2);
-        console.log("First Element:", arr2[0]);
+        numbers.unshift(5);      // add to start
+        console.log("After unshift:", numbers);
 
-        let arr = [10, 20, 30, 40, 50];
+        numbers.shift();         // remove from start
+        console.log("After shift:", numbers);
 
-        // 1. push() - Adds element at the end
-        arr.push(60);
-        console.log("Push:", arr);
+        console.log("Total items:", numbers.length);
 
-        // 2. pop() - Removes last element
-        arr.pop();
-        console.log("Pop:", arr);
+        // Slice vs Splice
+        let part = numbers.slice(1, 3); // copies index 1 and 2
+        console.log("Sliced part:", part);
+        console.log("Original stays same:", numbers);
 
-        // 3. unshift() - Adds element at the beginning
-        arr.unshift(5);
-        console.log("Unshift:", arr);
+        numbers.splice(1, 2);    // removes 2 items starting at index 1
+        console.log("After splice:", numbers);
 
-        // 4. shift() - Removes first element
-        arr.shift();
-        console.log("Shift:", arr);
-
-        // 5. length - Returns array length
-        console.log("Length:", arr.length);
-
-        // 6. slice() - Extracts a portion of an array
-        let result1 = arr.slice(1, 3);
-        console.log("Slice:", result1);
-        console.log("Original Array:", arr);
-
-        // 7. splice() - Adds or removes elements
-        arr.splice(1, 2);
-        console.log("Splice:", arr);
-
-
-        // 1. == Loose Equality
-        console.log("Loose Equality:", 10 == "10");
-
-        // 2. === Strict Equality
-        console.log("Strict Equality:", 10 === "10");
-
-
+        // Equality check
+        console.log("== check:", 10 == "10");   // true (checks value)
+        console.log("=== check:", 10 === "10"); // false (checks value & type)
     </script>
 
 </body>

@@ -1,1 +1,0 @@
-{"version":3,"file":"Admin.d.ts","sourceRoot":"","sources":["../../src/models/Admin.ts"],"names":[],"mappings":"AAAA,OAAO,EAAE,IAAI,EAAE,MAAM,WAAW,CAAC;AACjC,OAAO,EAAE,iBAAiB,EAAE,MAAM,oCAAoC,CAAC;AAEvE,qBAAa,KAAM,SAAQ,IAAK,YAAW,iBAAiB;IAExD,WAAW,IAAI,IAAI,CAElB;IAED,UAAU,IAAI,IAAI,CAEjB;IAED,aAAa,IAAI,IAAI,CAEpB;IAED,aAAa,IAAI,IAAI,CAEpB;CACJ"}

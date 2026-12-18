@@ -1,0 +1,31 @@
+<div class="card h-100 shadow">
+
+  <img [src]="movie.poster"
+       class="card-img-top"
+       alt="Movie Poster"
+       style="height: 250px; object-fit: cover;">
+
+  <div class="card-body">
+
+    <h5 class="card-title">
+      {{ movie.name }}
+    </h5>
+
+    <p class="card-text">
+      Language: {{ movie.language }}
+    </p>
+
+    <p class="card-text">
+      Genre: {{ movie.genre }}
+    </p>
+
+    <p class="card-text">
+      Rating: {{ movie.rating }}
+    </p>
+
+    <p class="card-text">
+      Ticket Price: ₹{{ movie.ticketPrice }}
+    </p>
+
+  </div>
+</div>

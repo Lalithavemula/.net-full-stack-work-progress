@@ -1,2 +1,9 @@
 node_modules/
 dist/
+.angular/cache/
+.env
+.env.*
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json

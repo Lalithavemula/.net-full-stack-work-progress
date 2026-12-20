@@ -1,0 +1,47 @@
+
+/* Main container */
+.container {
+  max-width: 1200px;
+}
+
+/* Page heading */
+h2 {
+  color: #212529;
+  letter-spacing: 1px;
+}
+
+/* Search and filter labels */
+.form-label {
+  color: #343a40;
+  font-size: 15px;
+}
+
+/* Search input and dropdowns */
+.form-control,
+.form-select {
+  min-height: 42px;
+  border-radius: 8px;
+}
+
+/* Focus effect */
+.form-control:focus,
+.form-select:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 5px rgba(108, 99, 255, 0.3);
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* No results message */
+.alert {
+  border-radius: 10px;
+}
+
+/* Show cards spacing */
+.row.g-4 {
+  margin-top: 10px;
+}

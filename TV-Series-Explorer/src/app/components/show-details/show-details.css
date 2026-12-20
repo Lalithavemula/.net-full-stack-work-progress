@@ -1,0 +1,53 @@
+
+/* Details container */
+.container {
+  max-width: 1100px;
+}
+
+/* Show title */
+h2 {
+  font-size: 30px;
+  font-weight: bold;
+  color: #212529;
+}
+
+/* Show poster */
+img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Show information */
+p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #495057;
+}
+
+/* Genre badges */
+.badge {
+  margin-right: 6px;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 24px;
+  }
+
+  img {
+    max-width: 220px;
+  }
+}

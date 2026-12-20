@@ -1,0 +1,148 @@
+
+<div class="container py-4">
+
+  <h2 class="text-center fw-bold mb-4">
+    TV Show Episodes
+  </h2>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="text-center my-5">
+    <div class="spinner-border text-primary"></div>
+    <p class="mt-2">Loading Episodes...</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="!loading && errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+
+    <button
+      class="btn btn-danger btn-sm ms-3"
+      (click)="getEpisodes()">
+      Retry
+    </button>
+  </div>
+
+  <!-- Search and Season Filter -->
+  <div
+    *ngIf="!loading && !errorMessage && episodes.length > 0"
+    class="row mb-4">
+
+    <!-- Search Episodes -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-bold">
+        Search Episodes:
+      </label>
+
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Enter episode name..."
+        [(ngModel)]="searchText"
+        (input)="searchEpisodes()">
+    </div>
+
+    <!-- Season Filter -->
+    <div class="col-md-6 mb-3">
+      <label class="form-label fw-bold">
+        Filter by Season:
+      </label>
+
+      <select
+        class="form-select"
+        style="max-width: 250px"
+        [(ngModel)]="selectedSeason"
+        (change)="filterBySeason()">
+
+        <option value="all">All Seasons</option>
+
+        <option *ngFor="let season of seasons" [value]="season">
+          Season {{ season }}
+        </option>
+
+      </select>
+    </div>
+<!-- Clear Filters Button -->
+<div class="col-12 text-end">
+  <button
+    class="btn btn-outline-danger"
+    (click)="clearFilters()">
+    <i class="bi bi-x-circle"></i> Clear Filters
+  </button>
+</div>
+  </div>
+
+  <!-- No Episodes -->
+  <div
+    *ngIf="!loading && !errorMessage && filteredEpisodes.length === 0"
+    class="alert alert-warning text-center">
+
+    No Episodes Found. Try another search or season.
+
+  </div>
+
+  <!-- Episode Cards -->
+  <div
+    class="row g-4"
+    *ngIf="!loading && !errorMessage && filteredEpisodes.length > 0">
+
+    <div
+      class="col-lg-4 col-md-6"
+      *ngFor="let episode of filteredEpisodes">
+
+      <div class="card h-100 shadow-sm">
+
+        <!-- Episode Image -->
+        <img
+          *ngIf="episode.image?.medium"
+          [src]="episode.image?.medium"
+          class="card-img-top"
+          [alt]="episode.name"
+          style="height: 220px; object-fit: cover;">
+
+        <div class="card-body">
+
+          <!-- Episode Name -->
+          <h5 class="card-title fw-bold">
+            {{ episode.name }}
+          </h5>
+
+          <p>
+            <strong>Season:</strong> {{ episode.season }}
+          </p>
+
+          <p>
+            <strong>Episode:</strong> {{ episode.number ?? 'N/A' }}
+          </p>
+
+          <p>
+            <strong>Air Date:</strong>
+            {{ episode.airdate || 'Not Available' }}
+          </p>
+
+          <p>
+            <strong>Runtime:</strong>
+            {{ episode.runtime | runtimeFormat }}
+          </p>
+
+          <p>
+            {{ episode.summary | shortDescription:150 }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Back Button -->
+  <a
+    [routerLink]="['/shows', showId]"
+    class="btn btn-secondary mt-4">
+
+    Back to Show Details
+
+  </a>
+
+</div>

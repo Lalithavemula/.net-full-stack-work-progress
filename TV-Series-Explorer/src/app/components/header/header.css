@@ -1,0 +1,33 @@
+
+/* Header navigation */
+.navbar {
+  background: linear-gradient(90deg, #141e30, #243b55);
+  padding: 15px 0;
+}
+
+/* Website logo */
+.navbar-brand {
+  color: #ffffff !important;
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Navigation links */
+.nav-link {
+  color: #ffffff !important;
+  font-size: 16px;
+  margin-left: 15px;
+  transition: color 0.3s ease;
+}
+
+/* Hover effect */
+.nav-link:hover {
+  color: #ffc107 !important;
+}
+
+/* Active navigation link */
+.nav-link.active {
+  color: #ffc107 !important;
+  font-weight: bold;
+}

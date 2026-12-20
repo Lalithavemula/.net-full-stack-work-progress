@@ -1,0 +1,44 @@
+
+/* Show card */
+.card {
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Show image */
+.card-img-top {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+/* Card title */
+.card-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #212529;
+}
+
+/* Card description */
+.card-text {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+/* View details button */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+}
+

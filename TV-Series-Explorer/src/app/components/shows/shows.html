@@ -1,0 +1,203 @@
+
+<div class="container py-4">
+
+  <!-- Page Heading -->
+  <h2 class="text-center fw-bold mb-4">
+    Explore TV Shows
+  </h2>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="text-center my-5">
+
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+
+    <p class="mt-2">Loading TV Shows...</p>
+
+  </div>
+
+  <!-- Error Message -->
+  <div
+    *ngIf="!loading && errorMessage"
+    class="alert alert-danger text-center">
+
+    {{ errorMessage }}
+
+    <button
+      class="btn btn-danger btn-sm ms-3"
+      (click)="getShows()">
+      Retry
+    </button>
+
+  </div>
+
+  <!-- Search and Filters -->
+  <div
+    *ngIf="!loading && !errorMessage && shows.length > 0"
+    class="row mb-4">
+
+    <!-- Search Shows -->
+    <div class="col-md-6 col-lg-4 mb-3">
+
+      <label class="form-label fw-bold">
+        Search TV Shows:
+      </label>
+
+      <div class="input-group">
+
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Enter show name..."
+          [(ngModel)]="searchText"
+          (input)="searchShows()">
+
+        <button
+          class="btn btn-outline-danger"
+          type="button"
+          (click)="clearSearch()">
+          Clear
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- Language Filter -->
+    <div class="col-md-6 col-lg-4 mb-3">
+
+      <label class="form-label fw-bold">
+        Filter by Language:
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedLanguage"
+        (change)="filterByLanguage()">
+
+        <option value="all">All Languages</option>
+
+        <option
+          *ngFor="let language of languages"
+          [value]="language">
+
+          {{ language }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- Genre Filter -->
+    <div class="col-md-6 col-lg-4 mb-3">
+
+      <label class="form-label fw-bold">
+        Filter by Genre:
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedGenre"
+        (change)="filterByGenre()">
+
+        <option value="all">All Genres</option>
+
+        <option
+          *ngFor="let genre of genres"
+          [value]="genre">
+
+          {{ genre }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <!-- Rating Filter -->
+    <div class="col-md-6 col-lg-4 mb-3">
+
+      <label class="form-label fw-bold">
+        Filter by Rating:
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedRating"
+        (change)="filterByRating()">
+
+        <option value="all">All Ratings</option>
+        <option value="5">5+ Rating</option>
+        <option value="6">6+ Rating</option>
+        <option value="7">7+ Rating</option>
+        <option value="8">8+ Rating</option>
+        <option value="9">9+ Rating</option>
+
+      </select>
+
+    </div>
+
+    <!-- Status Filter -->
+    <div class="col-md-6 col-lg-4 mb-3">
+
+      <label class="form-label fw-bold">
+        Filter by Status:
+      </label>
+
+      <select
+        class="form-select"
+        [(ngModel)]="selectedStatus"
+        (change)="filterByStatus()">
+
+        <option value="all">All Statuses</option>
+        <option value="Running">Running</option>
+        <option value="Ended">Ended</option>
+        <option value="To Be Determined">To Be Determined</option>
+
+      </select>
+
+    </div>
+
+    <!-- Clear Filters -->
+    <div class="col-12 text-end">
+
+      <button
+        class="btn btn-outline-danger"
+        type="button"
+        (click)="clearFilters()">
+
+        Clear Filters
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- No Shows Found -->
+  <div
+    *ngIf="!loading && !errorMessage && filteredShows.length === 0"
+    class="alert alert-warning text-center">
+
+    No TV Shows Found. Try different search or filter options.
+
+  </div>
+
+  <!-- TV Show Cards -->
+  <div
+    class="row g-4"
+    *ngIf="!loading && !errorMessage && filteredShows.length > 0">
+
+    <div
+      class="col-lg-3 col-md-4 col-sm-6"
+      *ngFor="let show of filteredShows">
+
+      <app-show-card [show]="show"></app-show-card>
+
+    </div>
+
+  </div>
+
+</div>

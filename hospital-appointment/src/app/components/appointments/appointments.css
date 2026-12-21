@@ -1,0 +1,19 @@
+
+.container {
+  padding-top: 20px;
+  padding-bottom: 30px;
+}
+
+h2 {
+  font-weight: bold;
+}
+
+button {
+  min-width: 180px;
+}
+
+@media (max-width: 576px) {
+  button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,30 @@
+
+.card {
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.card-header {
+  padding: 18px;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control,
+.form-select {
+  border-radius: 6px;
+}
+
+.text-danger {
+  font-size: 13px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  min-width: 130px;
+}

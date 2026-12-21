@@ -1,0 +1,12 @@
+.appointment-card {
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.appointment-card:hover {
+  transform: translateY(-2px);
+}
+
+.card-body p {
+  margin-bottom: 8px;
+}

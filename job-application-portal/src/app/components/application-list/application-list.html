@@ -1,0 +1,128 @@
+
+<div class="container mt-4 mb-5">
+
+  <div class="card shadow p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+      <h2 class="text-primary mb-0">
+        Application List
+      </h2>
+
+      <a routerLink="/apply" class="btn btn-primary">
+        + New Application
+      </a>
+
+    </div>
+
+    <!-- APPLICATION COUNT -->
+
+    <p class="text-muted">
+      Total Applications:
+      <strong>{{ applications.length }}</strong>
+    </p>
+
+    <!-- IF APPLICATIONS EXIST -->
+
+    @if (applications.length > 0) {
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-striped table-hover align-middle">
+
+          <thead class="table-dark">
+
+            <tr>
+              <th>Application ID</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Job Role</th>
+              <th>Experience</th>
+              <th>Submitted Date</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            @for (application of applications; track application.id) {
+
+              <tr>
+
+                <td>
+                  {{ application.id }}
+                </td>
+
+                <td>
+                  {{ application.personalInformation.fullName }}
+                </td>
+
+                <td>
+                  {{ application.personalInformation.email }}
+                </td>
+
+                <td>
+                  {{ application.professionalInformation.jobRole }}
+                </td>
+
+                <td>
+                  <span class="badge"
+                    [class.bg-success]="application.professionalInformation.experienceType === 'Experienced'"
+                    [class.bg-primary]="application.professionalInformation.experienceType === 'Fresher'">
+
+                    {{ application.professionalInformation.experienceType }}
+
+                  </span>
+                </td>
+
+                <td>
+                  {{ application.submittedAt | date:'dd-MM-yyyy, h:mm a' }}
+                </td>
+
+                <td>
+
+                  <a
+                    [routerLink]="['/applications', application.id]"
+                    class="btn btn-sm btn-outline-primary"
+                  >
+                    View Details
+                  </a>
+
+                </td>
+
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    } @else {
+
+      <!-- EMPTY APPLICATION MESSAGE -->
+
+      <div class="text-center py-5">
+
+        <h4 class="text-secondary">
+          No Applications Found
+        </h4>
+
+        <p class="text-muted">
+          You have not submitted any applications yet.
+        </p>
+
+        <a routerLink="/apply" class="btn btn-primary">
+          Apply Now
+        </a>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>

@@ -1,0 +1,290 @@
+
+<div class="container mt-4 mb-5">
+
+  @if (application) {
+
+    <div class="card shadow p-4">
+
+      <!-- PAGE HEADER -->
+
+      <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+        <div>
+          <h2 class="text-primary mb-1">Application Details</h2>
+
+          <p class="text-muted mb-0">
+            Application ID: {{ application.id }}
+          </p>
+        </div>
+
+        <a routerLink="/applications" class="btn btn-outline-secondary">
+          Back to Applications
+        </a>
+
+      </div>
+
+      <!-- PERSONAL INFORMATION -->
+
+      <h4 class="section-title">A. Personal Information</h4>
+
+      <div class="row">
+
+        <div class="col-md-6 detail-item">
+          <strong>Full Name:</strong>
+          <span>{{ application.personalInformation.fullName }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Email:</strong>
+          <span>{{ application.personalInformation.email }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Phone:</strong>
+          <span>{{ application.personalInformation.phone }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Date of Birth:</strong>
+          <span>{{ application.personalInformation.dateOfBirth | date:'dd-MM-yyyy' }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Gender:</strong>
+          <span>{{ application.personalInformation.gender }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>City:</strong>
+          <span>{{ application.personalInformation.city }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>PIN Code:</strong>
+          <span>{{ application.personalInformation.pinCode }}</span>
+        </div>
+
+        <div class="col-md-12 detail-item">
+          <strong>Address:</strong>
+          <span>{{ application.personalInformation.address }}</span>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- EDUCATIONAL INFORMATION -->
+
+      <h4 class="section-title">B. Educational Information</h4>
+
+      <div class="row">
+
+        <div class="col-md-6 detail-item">
+          <strong>Qualification:</strong>
+          <span>{{ application.educationalInformation.qualification }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Specialization:</strong>
+          <span>{{ application.educationalInformation.specialization }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>College:</strong>
+          <span>{{ application.educationalInformation.collegeName }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Graduation Year:</strong>
+          <span>{{ application.educationalInformation.graduationYear }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Percentage / CGPA:</strong>
+          <span>{{ application.educationalInformation.percentage }}</span>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- PROFESSIONAL INFORMATION -->
+
+      <h4 class="section-title">C. Professional Information</h4>
+
+      <div class="row">
+
+        <div class="col-md-6 detail-item">
+          <strong>Job Role:</strong>
+          <span>{{ application.professionalInformation.jobRole }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Experience Type:</strong>
+          <span>{{ application.professionalInformation.experienceType }}</span>
+        </div>
+
+        @if (application.professionalInformation.experienceType === 'Experienced') {
+
+          <div class="col-md-6 detail-item">
+            <strong>Previous Company:</strong>
+            <span>{{ application.professionalInformation.previousCompany }}</span>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <strong>Years of Experience:</strong>
+            <span>{{ application.professionalInformation.yearsOfExperience }}</span>
+          </div>
+
+          <div class="col-md-6 detail-item">
+            <strong>Notice Period:</strong>
+            <span>{{ application.professionalInformation.noticePeriod }}</span>
+          </div>
+
+        }
+
+        <div class="col-md-6 detail-item">
+          <strong>Expected Salary:</strong>
+          <span>₹{{ application.professionalInformation.expectedSalary }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Preferred Location:</strong>
+          <span>{{ application.professionalInformation.preferredLocation }}</span>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- TECHNICAL SKILLS -->
+
+      <h4 class="section-title">D. Technical Skills</h4>
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+          <thead class="table-light">
+            <tr>
+              <th>Skill Name</th>
+              <th>Proficiency</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            @for (skill of application.skills; track $index) {
+
+              <tr>
+                <td>{{ skill.skillName }}</td>
+                <td>{{ skill.proficiency }}</td>
+              </tr>
+
+            }
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <hr>
+
+      <!-- PROJECT DETAILS -->
+
+      <h4 class="section-title">E. Project Details</h4>
+
+      @for (project of application.projects; track $index) {
+
+        <div class="project-card mb-3">
+
+          <h5>{{ project.projectTitle }}</h5>
+
+          <p class="mb-2">
+            <strong>Technologies:</strong>
+            {{ project.technologiesUsed }}
+          </p>
+
+          <p class="mb-2">
+            <strong>Description:</strong>
+            {{ project.projectDescription }}
+          </p>
+
+          @if (project.githubUrl) {
+            <p class="mb-0">
+              <strong>GitHub:</strong>
+              <a [href]="project.githubUrl" target="_blank" rel="noopener noreferrer">
+                View Project
+              </a>
+            </p>
+          }
+
+        </div>
+
+      }
+
+      <hr>
+
+      <!-- ACCOUNT INFORMATION -->
+
+      <h4 class="section-title">F. Account Information</h4>
+
+      <div class="row">
+
+        <div class="col-md-6 detail-item">
+          <strong>Username:</strong>
+          <span>{{ application.accountInformation.username }}</span>
+        </div>
+
+        <div class="col-md-6 detail-item">
+          <strong>Terms Accepted:</strong>
+          <span>{{ application.accountInformation.terms ? 'Yes' : 'No' }}</span>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <!-- SUBMISSION INFORMATION -->
+
+      <h4 class="section-title">Submission Information</h4>
+
+      <div class="detail-item">
+        <strong>Submitted On:</strong>
+        <span>{{ application.submittedAt | date:'dd-MM-yyyy, h:mm a' }}</span>
+      </div>
+
+      <div class="text-center mt-4">
+
+        <a routerLink="/applications" class="btn btn-primary">
+          Back to Application List
+        </a>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <!-- APPLICATION NOT FOUND -->
+
+    <div class="card shadow p-5 text-center">
+
+      <h3 class="text-danger">Application Not Found</h3>
+
+      <p class="text-muted">
+        The requested application does not exist or is no longer available.
+      </p>
+
+      <div>
+        <a routerLink="/applications" class="btn btn-primary">
+          Go to Application List
+        </a>
+      </div>
+
+    </div>
+
+  }
+
+</div>
